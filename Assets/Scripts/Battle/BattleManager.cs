@@ -31,6 +31,7 @@ public class BattleManager : MonoBehaviour
     private CardEffect acaoInimigo;
     private int indiceAcaoInimigo = 0;
     private int maxIndiceAcaoInimigo;
+    [SerializeField] private TMP_Text intencaoText;
 
 
 
@@ -262,6 +263,7 @@ public class BattleManager : MonoBehaviour
 
     private void IniciarTurnoJogador()
     {
+        AtualizarIntencaoInimigo(true);
         jogador.bloqueio = 0;
 
         jogadorView.AtualizarVida();
@@ -306,7 +308,7 @@ public class BattleManager : MonoBehaviour
 
         if (VerFimCombate())
             return;
-
+        AtualizarIntencaoInimigo(false);
         StartCoroutine(ExecutarTurnoInimigo());
     }
     
@@ -408,6 +410,27 @@ public class BattleManager : MonoBehaviour
         inimigoView.AtualizarDebuffs();
 
         return VerFimCombate();
+    }
+    
+    private void AtualizarIntencaoInimigo(bool mostrar)
+    {
+        if (!mostrar)
+        {
+            intencaoText.gameObject.SetActive(false);
+            return;
+        }
+
+        CardEffect proximaAcao =
+            inimigoEscolhido.actions[indiceAcaoInimigo];
+
+        // Converte a cor do CardEffect para hexadecimal
+        string corHex = ColorUtility.ToHtmlStringRGB(proximaAcao.cor);
+
+        intencaoText.text =
+            $"{inimigoEscolhido.name} se prepara para " +
+            $"<color=#{corHex}>{proximaAcao.action}</color>";
+
+        intencaoText.gameObject.SetActive(true);
     }
 
     private bool VerFimCombate()

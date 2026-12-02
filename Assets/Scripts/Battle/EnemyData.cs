@@ -6,6 +6,7 @@ public class EnemyData : ScriptableObject
 {
 
     public string id;
+    public string name;
     public int HP;
     public int maxHP;
     [SerializeField] public List<CardEffect> actions;

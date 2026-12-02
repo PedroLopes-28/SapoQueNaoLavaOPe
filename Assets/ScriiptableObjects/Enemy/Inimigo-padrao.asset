@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Inimigo-padrao
   m_EditorClassIdentifier: Assembly-CSharp::EnemyData
   id: 11
+  name: Sapo Flecha
   HP: 30
   maxHP: 30
   actions:
