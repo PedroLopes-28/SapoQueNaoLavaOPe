@@ -10,7 +10,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: cfd9f10dbd2c8864a915cf8d069a09ae, type: 3}
-  m_Name: DanoInimigo5
+  m_Name: DanoInimigo3 2
   m_EditorClassIdentifier: Assembly-CSharp::DamageEffect
   cor: {r: 1, g: 0, b: 0, a: 0}
-  quantidade: 5
+  action: ATACAR
+  quantidade: 3

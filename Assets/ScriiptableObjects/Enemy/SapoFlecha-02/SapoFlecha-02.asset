@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e107d301f8da81045a6e86fd92d44f56, type: 3}
+  m_Name: SapoFlecha-02
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyData
+  id: 12
+  name: Sapo Flecha
+  HP: 40
+  maxHP: 60
+  sprite: {fileID: -7860371596760113443, guid: 6a04061ecb8abe040aa8fbeba671de77, type: 3}
+  animatorController: {fileID: 9100000, guid: 605fd6dafcb9671429fbe95f790322af, type: 2}
+  actions:
+  - {fileID: 11400000, guid: 3d077da6e079aec439c112bd7b0f3889, type: 2}
+  - {fileID: 11400000, guid: 0fd171a5ee818b14eac70651a80f3ea9, type: 2}
+  - {fileID: 11400000, guid: 1c2f10ffc1b3b7c4784db72ee47814e3, type: 2}
+  - {fileID: 11400000, guid: 0fd171a5ee818b14eac70651a80f3ea9, type: 2}

@@ -56,6 +56,25 @@ public class BattleUnitVisual : MonoBehaviour
         AtualizarVida();
     }
     
+    public void ConfigurarVisualInimigo(EnemyData dados)
+    {
+        if (dados == null)
+            return;
+
+     
+        spriteRenderer.sprite = dados.sprite;
+        
+        animator.runtimeAnimatorController =
+            dados.animatorController;
+        
+        if (dados.animatorController != null)
+        {
+            animator.Rebind();
+            animator.Update(0f);
+        }
+    }
+
+    
     private void OnDestroy()
     {
         if (unidade != null)
@@ -243,13 +262,19 @@ public class BattleUnitVisual : MonoBehaviour
     
     
     
+    
     public void AtualizarDebuffs()
     {
+        if (unidade == null || debuffContainer == null)
+            return;
+
+        // Remove visualmente os ícones antigos
         foreach (Transform filho in debuffContainer)
         {
+            filho.gameObject.SetActive(false);
             Destroy(filho.gameObject);
         }
-
+        
         foreach (DebuffEffect debuff in unidade.debuffs)
         {
             if (debuff == null || debuff.duracao <= 0)
@@ -263,6 +288,7 @@ public class BattleUnitVisual : MonoBehaviour
             icone.Inicializar(debuff, debuffTooltip);
         }
     }
+
 
 
 }
