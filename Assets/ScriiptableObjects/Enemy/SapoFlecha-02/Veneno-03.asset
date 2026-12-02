@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 44b3fb17c97c21143aeb805c14ab73cd, type: 3}
   m_Name: Veneno-03
   m_EditorClassIdentifier: Assembly-CSharp::DebuffApply
-  cor: {r: 0, g: 0, b: 0, a: 0}
-  action: 
-  debuff: {fileID: 0}
+  cor: {r: 0.081854984, g: 0.79622644, b: 0, a: 0}
+  action: ENVENENAR
+  debuff: {fileID: 11400000, guid: 19986184cf63ad44ca05704aa480f483, type: 2}

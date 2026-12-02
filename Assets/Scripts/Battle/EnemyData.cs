@@ -9,6 +9,11 @@ public class EnemyData : ScriptableObject
     public string name;
     public int HP;
     public int maxHP;
+    
+    
+    public Sprite sprite;
+    public RuntimeAnimatorController animatorController;
+    
     [SerializeField] public List<CardEffect> actions;
 
 }

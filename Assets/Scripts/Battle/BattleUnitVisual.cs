@@ -56,6 +56,25 @@ public class BattleUnitVisual : MonoBehaviour
         AtualizarVida();
     }
     
+    public void ConfigurarVisualInimigo(EnemyData dados)
+    {
+        if (dados == null)
+            return;
+
+     
+        spriteRenderer.sprite = dados.sprite;
+        
+        animator.runtimeAnimatorController =
+            dados.animatorController;
+        
+        if (dados.animatorController != null)
+        {
+            animator.Rebind();
+            animator.Update(0f);
+        }
+    }
+
+    
     private void OnDestroy()
     {
         if (unidade != null)

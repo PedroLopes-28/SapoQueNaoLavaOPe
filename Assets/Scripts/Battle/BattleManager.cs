@@ -105,13 +105,19 @@ public class BattleManager : MonoBehaviour
         Embaralhar(Deckjogador);
     }
 
+    
     private void Start()
     {
+       
         jogadorView.Inicializar(jogador);
+
         inimigoView.Inicializar(inimigo);
+
+        inimigoView.ConfigurarVisualInimigo(inimigoEscolhido);
 
         IniciarTurnoJogador();
     }
+
 
     private void Embaralhar(List<CardData> cartas)
     {

@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: DanoInimigo4
   m_EditorClassIdentifier: Assembly-CSharp::DamageEffect
   cor: {r: 1, g: 0, b: 0, a: 0}
-  action: Atacar
+  action: ATACAR
   quantidade: 4

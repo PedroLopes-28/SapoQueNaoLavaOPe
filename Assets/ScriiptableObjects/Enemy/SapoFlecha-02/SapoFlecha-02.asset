@@ -12,8 +12,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e107d301f8da81045a6e86fd92d44f56, type: 3}
   m_Name: SapoFlecha-02
   m_EditorClassIdentifier: Assembly-CSharp::EnemyData
-  id: 
-  name: 
-  HP: 0
-  maxHP: 0
-  actions: []
+  id: 12
+  name: Sapo Flecha
+  HP: 40
+  maxHP: 60
+  sprite: {fileID: 0}
+  animatorController: {fileID: 0}
+  actions:
+  - {fileID: 11400000, guid: 3d077da6e079aec439c112bd7b0f3889, type: 2}
+  - {fileID: 11400000, guid: 0fd171a5ee818b14eac70651a80f3ea9, type: 2}
+  - {fileID: 11400000, guid: 1c2f10ffc1b3b7c4784db72ee47814e3, type: 2}
+  - {fileID: 11400000, guid: 0fd171a5ee818b14eac70651a80f3ea9, type: 2}

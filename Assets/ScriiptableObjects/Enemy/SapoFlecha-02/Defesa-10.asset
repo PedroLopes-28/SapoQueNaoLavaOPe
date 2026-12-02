@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9c38b5a0b0de0cd459623d4b1e4eb870, type: 3}
   m_Name: Defesa-10
   m_EditorClassIdentifier: Assembly-CSharp::BlockEffect
-  cor: {r: 0, g: 0, b: 0, a: 0}
-  action: 
-  quantidade: 0
+  cor: {r: 0, g: 0.74509805, b: 1, a: 0}
+  action: DEFENDER
+  quantidade: 10
