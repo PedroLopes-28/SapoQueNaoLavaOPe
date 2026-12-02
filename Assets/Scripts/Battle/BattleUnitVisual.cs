@@ -262,13 +262,19 @@ public class BattleUnitVisual : MonoBehaviour
     
     
     
+    
     public void AtualizarDebuffs()
     {
+        if (unidade == null || debuffContainer == null)
+            return;
+
+        // Remove visualmente os ícones antigos
         foreach (Transform filho in debuffContainer)
         {
+            filho.gameObject.SetActive(false);
             Destroy(filho.gameObject);
         }
-
+        
         foreach (DebuffEffect debuff in unidade.debuffs)
         {
             if (debuff == null || debuff.duracao <= 0)
@@ -282,6 +288,7 @@ public class BattleUnitVisual : MonoBehaviour
             icone.Inicializar(debuff, debuffTooltip);
         }
     }
+
 
 
 }

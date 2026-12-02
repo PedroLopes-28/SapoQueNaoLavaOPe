@@ -38,23 +38,33 @@ public
         bloqueio += quantidade;
     }
 
+    
     public void ProcessarInicioTurno()
     {
-        foreach (var v in debuffs)
+        
+        RemoverDebuffsExpirados();
+
+        foreach (var v in debuffs.ToArray())
         {
+            if (v == null || v.duracao <= 0)
+                continue;
+
             if (!v.after)
             {
                 v.Aplicar(this);
             }
         }
 
+        
         RemoverDebuffsExpirados();
     }
 
 
 
+
     public void ProcessarFimTurno()
     {
+        RemoverDebuffsExpirados();
         foreach (var v in debuffs)
         {
             if (v.after)
@@ -70,7 +80,7 @@ public
 
     public void RemoverDebuffsExpirados()
     {
-        debuffs.RemoveAll(v => v.duracao <= 0);
+        debuffs.RemoveAll(v => v == null || v.duracao <= 0);
     }
 
 }

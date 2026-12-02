@@ -290,10 +290,13 @@ public class BattleManager : MonoBehaviour
 
         jogador.ProcessarInicioTurno();
 
+        jogador.RemoverDebuffsExpirados();
         jogadorView.AtualizarVida();
         inimigoView.AtualizarVida();
         jogadorView.AtualizarDebuffs();
         inimigoView.AtualizarDebuffs();
+        
+        
 
         return VerFimCombate();
     }
@@ -315,6 +318,7 @@ public class BattleManager : MonoBehaviour
         if (VerFimCombate())
             return;
         AtualizarIntencaoInimigo(false);
+        
         StartCoroutine(ExecutarTurnoInimigo());
     }
     
@@ -323,9 +327,11 @@ public class BattleManager : MonoBehaviour
         estadoAtual = BattleState.DepoisTurnoJogador;
 
         jogador.ProcessarFimTurno();
-
+        jogador.RemoverDebuffsExpirados();
         jogadorView.AtualizarVida();
         inimigoView.AtualizarVida();
+        jogadorView.AtualizarDebuffs();
+        inimigoView.AtualizarDebuffs();
 
         return VerFimCombate();
     }
@@ -336,10 +342,13 @@ public class BattleManager : MonoBehaviour
 
         inimigo.ProcessarInicioTurno();
 
+        inimigo.RemoverDebuffsExpirados();
         jogadorView.AtualizarVida();
         inimigoView.AtualizarVida();
         jogadorView.AtualizarDebuffs();
         inimigoView.AtualizarDebuffs();
+        
+       
 
         return VerFimCombate();
     }
@@ -409,12 +418,13 @@ public class BattleManager : MonoBehaviour
 
         inimigo.ProcessarFimTurno();
         
-
+        inimigo.RemoverDebuffsExpirados();
         jogadorView.AtualizarVida();
         inimigoView.AtualizarVida();
         jogadorView.AtualizarDebuffs();
         inimigoView.AtualizarDebuffs();
-
+        
+        
         return VerFimCombate();
     }
     
