@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 624cce89dbcfc554f9f9ef35840e1d11, type: 3}
+  m_Name: "Fus\xE3oForcada"
+  m_EditorClassIdentifier: Assembly-CSharp::EventData
+  id: 31
+  titulo: "Fus\xE3o For\xE7ada"
+  "hist\xF3ria": "Voc\xEA passou perto da casa de uma bruxa e ela te enfeiti\xE7ou!
+    voc\xEA se sente obrigado a fusionar duas cartas suas em uma s\xF3!"
+  opcoes:
+  - {fileID: 11400000, guid: f69a7296e04a22b47b1782649f250bdd, type: 2}

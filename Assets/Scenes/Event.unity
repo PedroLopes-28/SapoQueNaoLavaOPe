@@ -909,6 +909,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NewMonoBehaviourScript
   eventosPossiveis:
   - {fileID: 11400000, guid: 008dc8f3475de5445bb349a9d67fc394, type: 2}
+  - {fileID: 11400000, guid: 008dc8f3475de5445bb349a9d67fc394, type: 2}
+  - {fileID: 11400000, guid: 008dc8f3475de5445bb349a9d67fc394, type: 2}
   eventVisual: {fileID: 530015597}
 --- !u!4 &1234734444
 Transform:
