@@ -8,6 +8,6 @@ public class GanharOuro : OptionData
     [SerializeField] private int ouro;
     public override void execute(GameManager manager)
     {
-      //função de ganhar ouro
+      GameManager.Run.gold+=ouro;
     }
 }

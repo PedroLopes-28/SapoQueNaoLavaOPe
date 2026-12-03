@@ -9,6 +9,8 @@ public class EventManager : MonoBehaviour
     public EventData eventoEscolhido { get; private set; }
     private GameManager Gman;
     private bool eventoFinalizado = false;
+    private bool executandoOpcao = false;
+    private bool interacaoPendente = false;
 
     private void Awake()
     {
@@ -45,9 +47,31 @@ public class EventManager : MonoBehaviour
 
         eventoFinalizado = true;
 
+        // Executa a opção normalmente
         opcao.execute(Gman);
 
-        GameManager.Gman.FinalizaNo(
+        // Só retorna ao mapa se a opção
+        // não tiver iniciado uma interação.
+        if (!interacaoPendente)
+            FinalizarEvento();
+    }
+    public void IniciarInteracao()
+    {
+        interacaoPendente = true;
+    }
+
+    public void ConcluirInteracao()
+    {
+        if (!interacaoPendente)
+            return;
+
+        interacaoPendente = false;
+        FinalizarEvento();
+    }
+
+    private void FinalizarEvento()
+    {
+        Gman.FinalizaNo(
             GameManager.Run.noAtual,
             GameManager.Run.HP,
             GameManager.Run.gold

@@ -6,6 +6,7 @@ using UnityEngine;
 
 public class ShopManager : MonoBehaviour
 {
+    [SerializeField] private FusionPanelUI fusionPanel;
     [Header("Cartas disponíveis")]
     [SerializeField] private CardDatabase cartasLoja;
 
@@ -186,5 +187,16 @@ public class ShopManager : MonoBehaviour
     public void AtualizarOuroLoja()
     {
         AtualizarOuro();
+    }
+    private void OnEnable()
+    {
+        if (fusionPanel != null)
+            fusionPanel.OnFusaoConcluida += AtualizarOuroLoja;
+    }
+
+    private void OnDisable()
+    {
+        if (fusionPanel != null)
+            fusionPanel.OnFusaoConcluida -= AtualizarOuroLoja;
     }
 }

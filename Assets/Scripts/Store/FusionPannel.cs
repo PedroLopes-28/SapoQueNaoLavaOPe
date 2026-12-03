@@ -15,11 +15,8 @@ public class FusionPanelUI : MonoBehaviour
     private ShopCardView visualSacrificio;
     [Header("Custo da Fusão")]
     [SerializeField] private int custoFusao = 200;
-    [SerializeField] private TMP_Text custoFusaoText;
     [SerializeField] private TMP_Text warningText;
-
-    [Header("Loja")]
-    [SerializeField] private ShopManager shopManager;
+    
     [Header("Interface")]
     [SerializeField] private GameObject fusionPanel;
     [SerializeField] private Transform cardsContainer;
@@ -30,12 +27,26 @@ public class FusionPanelUI : MonoBehaviour
 
     [Header("Prefab")]
     [SerializeField] private ShopCardView cardPrefab;
+    
+    [Header("Configuração do botão de fechar")]
+    [SerializeField] public bool permitirFechar = true;
+    [SerializeField] private Button closeButton;
 
     private readonly Dictionary<ShopCardView, int> indices =
         new();
 
     private int indiceBase = -1;
     private int indiceSacrificio = -1;
+    
+    public enum ModoFusao
+    {
+        Loja,
+        EventoObrigatorio
+    }
+
+    private ModoFusao modoAtual = ModoFusao.Loja;
+
+    public event System.Action OnFusaoConcluida;
 
     private void Start()
     {
@@ -52,9 +63,9 @@ public class FusionPanelUI : MonoBehaviour
         LimparPreview(ref visualSacrificio);
 
         fusionPanel.SetActive(true);
+        closeButton.gameObject.SetActive(permitirFechar);
 
-        custoFusaoText.text =
-            $"{custoFusao} Ouro";
+     
 
         if (warningText != null)
             warningText.gameObject.SetActive(false);
@@ -67,6 +78,18 @@ public class FusionPanelUI : MonoBehaviour
     public void FecharPainel()
     {
         fusionPanel.SetActive(false);
+    }
+    
+    public void ConfigurarModo(ModoFusao modo)
+    {
+        modoAtual = modo;
+    }
+    
+    private int CustoAtual()
+    {
+        return modoAtual == ModoFusao.EventoObrigatorio
+            ? 0
+            : custoFusao;
     }
 
     private void MostrarCartas()
@@ -253,7 +276,7 @@ public class FusionPanelUI : MonoBehaviour
         confirmFusionButton.interactable =
             indiceBase >= 0 &&
             indiceSacrificio >= 0 &&
-            GameManager.Run.gold >= custoFusao;
+            GameManager.Run.gold >= CustoAtual();
     }
 
     
@@ -270,7 +293,7 @@ public class FusionPanelUI : MonoBehaviour
             return;
 
         // Confere o saldo novamente por segurança
-        if (GameManager.Run.gold < custoFusao)
+        if (GameManager.Run.gold < CustoAtual())
         {
             if (warningText != null)
             {
@@ -294,7 +317,7 @@ public class FusionPanelUI : MonoBehaviour
             return;
 
         // Desconta o ouro após criar a carta com sucesso
-        GameManager.Run.gold -= custoFusao;
+        GameManager.Run.gold -= CustoAtual();
 
         // Remove as duas cartas selecionadas
         int maior = Mathf.Max(indiceBase, indiceSacrificio);
@@ -308,17 +331,15 @@ public class FusionPanelUI : MonoBehaviour
 
         Debug.Log(
             $"Fusão realizada: {novaCarta.name}. " +
-            $"Custo: {custoFusao} ouro."
+            $"Custo: {CustoAtual()} ouro."
         );
-
-        // Atualiza o saldo exibido na loja
-        if (shopManager != null)
-            shopManager.AtualizarOuroLoja();
 
         indiceBase = -1;
         indiceSacrificio = -1;
-
         FecharPainel();
+
+
+        OnFusaoConcluida?.Invoke();
     }
 
 }

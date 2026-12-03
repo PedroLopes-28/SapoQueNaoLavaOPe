@@ -1,0 +1,16 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0bd9fb303cdcd5c46a3715224a8df372, type: 3}
+  m_Name: FusaoOption
+  m_EditorClassIdentifier: Assembly-CSharp::FusaoOption
+  descricao: 'F U S I O N A R '
+  fusionPanelPrefab: {fileID: 9194264597950363893, guid: 445b5b572b951954f94358169be0316d, type: 3}
