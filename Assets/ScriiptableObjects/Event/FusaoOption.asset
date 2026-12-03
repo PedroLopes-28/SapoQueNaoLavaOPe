@@ -12,5 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0bd9fb303cdcd5c46a3715224a8df372, type: 3}
   m_Name: FusaoOption
   m_EditorClassIdentifier: Assembly-CSharp::FusaoOption
-  descricao: 
-  fusionPanelPrefab: {fileID: 6585706357599436632, guid: f8818ae824a8ab14bb68289a2ef84e94, type: 3}
+  descricao: 'F U S I O N A R '
+  fusionPanelPrefab: {fileID: 9194264597950363893, guid: 445b5b572b951954f94358169be0316d, type: 3}
