@@ -186,8 +186,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 75 Ouro
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 9abf621ddc7403a48ad59c2654a8cf98, type: 2}
+  m_sharedMaterial: {fileID: -2946112549394688353, guid: 9abf621ddc7403a48ad59c2654a8cf98, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -497,8 +497,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 'Ouro:'
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 9abf621ddc7403a48ad59c2654a8cf98, type: 2}
+  m_sharedMaterial: {fileID: -2946112549394688353, guid: 9abf621ddc7403a48ad59c2654a8cf98, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -710,8 +710,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 200 Ouro
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 9abf621ddc7403a48ad59c2654a8cf98, type: 2}
+  m_sharedMaterial: {fileID: -2946112549394688353, guid: 9abf621ddc7403a48ad59c2654a8cf98, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -894,8 +894,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Lojinha do seu Perereco
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 14059275c97e46b43b27d4cb0eae07c3, type: 2}
+  m_sharedMaterial: {fileID: 1201532415220122133, guid: 14059275c97e46b43b27d4cb0eae07c3, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1134,6 +1134,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1c5a8086d0907234ab3746031f45a6c4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShopManager
+  fusionPanel: {fileID: 0}
   cartasLoja: {fileID: 11400000, guid: b9f7845ecc1033d498fdee3d07d9ee0e, type: 2}
   cardPrefab: {fileID: 6251785936697625391, guid: 286b9cc85939b9d4d8ef7b53f1e18269, type: 3}
   cardSpawnPoints:
@@ -2095,8 +2096,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: New Text
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 9abf621ddc7403a48ad59c2654a8cf98, type: 2}
+  m_sharedMaterial: {fileID: -2946112549394688353, guid: 9abf621ddc7403a48ad59c2654a8cf98, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -2234,8 +2235,8 @@ MonoBehaviour:
 
 '
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 9abf621ddc7403a48ad59c2654a8cf98, type: 2}
+  m_sharedMaterial: {fileID: -2946112549394688353, guid: 9abf621ddc7403a48ad59c2654a8cf98, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -2876,9 +2877,7 @@ MonoBehaviour:
   baseCardPreview: {fileID: 522020276}
   sacrificeCardPreview: {fileID: 408280119}
   custoFusao: 200
-  custoFusaoText: {fileID: 578407447}
   warningText: {fileID: 1729275760}
-  shopManager: {fileID: 969527627}
   fusionPanel: {fileID: 201557406}
   cardsContainer: {fileID: 359179177}
   instructionsText: {fileID: 411053664}
@@ -2886,6 +2885,8 @@ MonoBehaviour:
   sacrificeCardText: {fileID: 218876922}
   confirmFusionButton: {fileID: 2081069055}
   cardPrefab: {fileID: 6251785936697625391, guid: 286b9cc85939b9d4d8ef7b53f1e18269, type: 3}
+  permitirFechar: 1
+  closeButton: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
