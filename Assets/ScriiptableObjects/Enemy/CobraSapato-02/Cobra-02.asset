@@ -16,6 +16,7 @@ MonoBehaviour:
   name: Cobra
   HP: 10
   maxHP: 10
-  sprite: {fileID: 0}
-  animatorController: {fileID: 0}
-  actions: []
+  sprite: {fileID: -3860678962729468971, guid: 5a3eec4f75b279440aec5dca40775acd, type: 3}
+  animatorController: {fileID: 9100000, guid: e871b321e96513c42a85af3bbd4b50ca, type: 2}
+  actions:
+  - {fileID: 11400000, guid: c1365e4416f7c4c44abb1defe7d2d19e, type: 2}

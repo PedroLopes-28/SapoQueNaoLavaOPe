@@ -872,7 +872,7 @@ Animator:
   m_GameObject: {fileID: 257722644}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 08732c90e65e2be49948911f617ec8cf, type: 2}
+  m_Controller: {fileID: 9100000, guid: e871b321e96513c42a85af3bbd4b50ca, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -933,7 +933,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -7256027534404615660, guid: 2fd4f6f000042a34e8c4d357fb80a89e, type: 3}
+  m_Sprite: {fileID: -3860678962729468971, guid: 5a3eec4f75b279440aec5dca40775acd, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -1116,6 +1116,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: d0b1f0f50e603454bb02cac1361500e5, type: 2}
   - {fileID: 11400000, guid: aba7ae6a406aa384aae274a5abcbd736, type: 2}
   - {fileID: 11400000, guid: 22095de4c7f81a14e8562e83ccbcf145, type: 2}
+  - {fileID: 11400000, guid: 92351a5bf1b8e1946accc91b735f33d9, type: 2}
+  - {fileID: 11400000, guid: 33ff6ab9b6454fe4882bb28c01aa4446, type: 2}
   intencaoContainer: {fileID: 1481581335}
   intencaoText: {fileID: 996141012}
   WarningText: {fileID: 1933765845}
@@ -1874,7 +1876,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchoredPosition: {x: -24.30998, y: 0}
   m_SizeDelta: {x: 800, y: 150}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &597666390
@@ -2781,8 +2783,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 492.2, y: 50}
+  m_AnchoredPosition: {x: -24.31, y: 0}
+  m_SizeDelta: {x: 443.58, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &996141011
 CanvasRenderer:
