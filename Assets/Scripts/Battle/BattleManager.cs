@@ -21,6 +21,11 @@ public class BattleManager : MonoBehaviour
         Vitoria,
         Derrota
     }
+    
+    [Header("Efeitos sonoros")]
+    [SerializeField] private AudioSource sfxSource;
+    [SerializeField] private AudioClip somComprarCartas;
+    [SerializeField] private AudioClip somDescartarCartas;
 
     [SerializeField] private List<EnemyData> inimigosP;
     private EnemyData inimigoEscolhido;
@@ -31,6 +36,7 @@ public class BattleManager : MonoBehaviour
     private CardEffect acaoInimigo;
     private int indiceAcaoInimigo = 0;
     private int maxIndiceAcaoInimigo;
+    [SerializeField] private GameObject intencaoContainer;
     [SerializeField] private TMP_Text intencaoText;
 
 
@@ -263,6 +269,9 @@ public class BattleManager : MonoBehaviour
             Deckjogador.RemoveAt(0);
             MaoJogador.Add(card);
         }
+        
+        if (sfxSource != null && somComprarCartas != null)
+            sfxSource.PlayOneShot(somComprarCartas);
 
         OnCartasAtualizadas?.Invoke();
     }
@@ -303,6 +312,7 @@ public class BattleManager : MonoBehaviour
 
     public void FimTurnoJogador()
     {
+        
         print("Fim turno jogador!");
 
         if (estadoAtual != BattleState.TurnoJogador)
@@ -312,6 +322,8 @@ public class BattleManager : MonoBehaviour
 
         Descartes.AddRange(MaoJogador);
         MaoJogador.Clear();
+        if (sfxSource != null && somDescartarCartas != null)
+            sfxSource.PlayOneShot(somDescartarCartas);
 
         OnCartasAtualizadas?.Invoke();
 
@@ -432,21 +444,21 @@ public class BattleManager : MonoBehaviour
     {
         if (!mostrar)
         {
-            intencaoText.gameObject.SetActive(false);
+            intencaoContainer.SetActive(false);
             return;
         }
 
         CardEffect proximaAcao =
             inimigoEscolhido.actions[indiceAcaoInimigo];
 
-        // Converte a cor do CardEffect para hexadecimal
-        string corHex = ColorUtility.ToHtmlStringRGB(proximaAcao.cor);
+        string corHex =
+            ColorUtility.ToHtmlStringRGB(proximaAcao.cor);
 
         intencaoText.text =
             $"{inimigoEscolhido.name} se prepara para " +
             $"<color=#{corHex}>{proximaAcao.action}</color>";
 
-        intencaoText.gameObject.SetActive(true);
+        intencaoContainer.SetActive(true);
     }
 
     private bool VerFimCombate()

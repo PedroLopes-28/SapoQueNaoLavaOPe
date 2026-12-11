@@ -8,6 +8,13 @@ public class BattleUnitVisual : MonoBehaviour
     private BattleUnit unidade;
     private Animator animator;
     
+    [Header("Sons de dano")]
+    [SerializeField] private AudioSource sfxSource;
+    [SerializeField] private AudioClip somDanoComBloqueio;
+    [SerializeField] private AudioClip somDanoSemBloqueio;
+    [SerializeField] private AudioClip somBloqueioRecebido;
+    [SerializeField] private AudioClip somDebuffRecebido;
+    
     [SerializeField] private Slider barraVida;
     [SerializeField] private TMP_Text hpText;
     [SerializeField] private TMP_Text shieldCount;
@@ -42,10 +49,12 @@ public class BattleUnitVisual : MonoBehaviour
         // Remove uma inscrição anterior, se existir
         if (this.unidade != null)
             this.unidade.OnDanoRecebido -= ReceberFeedbackDano;
+          
         
         this.unidade = unidade;
 
-
+        this.unidade.OnBloqueioRecebido += TocarSomBloqueio;
+        this.unidade.OnDebuffRecebido += TocarSomDebuff;
         this.unidade.OnDanoRecebido += ReceberFeedbackDano;
         
         corBase = spriteRenderer.color;
@@ -82,9 +91,20 @@ public class BattleUnitVisual : MonoBehaviour
     }
     
     
+   
     private void ReceberFeedbackDano(int dano)
     {
-        // Reinicia as animações anteriores
+       
+        if (sfxSource != null)
+        {
+            AudioClip som = dano == 0
+                ? somDanoComBloqueio
+                : somDanoSemBloqueio;
+
+            if (som != null)
+                sfxSource.PlayOneShot(som);
+        }
+        
         if (coroutineFlash != null)
             StopCoroutine(coroutineFlash);
 
@@ -94,6 +114,7 @@ public class BattleUnitVisual : MonoBehaviour
         coroutineFlash = StartCoroutine(PiscarPreto());
         coroutineTexto = StartCoroutine(MostrarDano(dano));
     }
+
 
     
     
@@ -287,6 +308,18 @@ public class BattleUnitVisual : MonoBehaviour
 
             icone.Inicializar(debuff, debuffTooltip);
         }
+    }
+    
+    private void TocarSomBloqueio()
+    {
+        if (sfxSource != null && somBloqueioRecebido != null)
+            sfxSource.PlayOneShot(somBloqueioRecebido);
+    }
+
+    private void TocarSomDebuff()
+    {
+        if (sfxSource != null && somDebuffRecebido != null)
+            sfxSource.PlayOneShot(somDebuffRecebido);
     }
 
 

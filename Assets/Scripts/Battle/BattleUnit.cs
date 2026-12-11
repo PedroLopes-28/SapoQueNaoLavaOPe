@@ -13,6 +13,8 @@ public
     public List<DebuffEffect> debuffs = new List<DebuffEffect>();
     
     public event Action<int> OnDanoRecebido;
+    public event Action OnBloqueioRecebido;
+    public event Action OnDebuffRecebido;
 
     public BattleUnit(int vidaMaxima, int vidaAtual)
     {
@@ -36,6 +38,21 @@ public
     {
 
         bloqueio += quantidade;
+        
+        OnBloqueioRecebido.Invoke();
+    }
+    
+    public void AdicionarDebuff(DebuffEffect debuff)
+    {
+        if (debuff == null)
+            return;
+
+        DebuffEffect novoDebuff =
+            UnityEngine.Object.Instantiate(debuff);
+
+        debuffs.Add(novoDebuff);
+
+        OnDebuffRecebido?.Invoke();
     }
 
     
