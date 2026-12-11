@@ -3735,6 +3735,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7fa146b6af4f7254785dbcfe393e0043, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BattleUnitVisual
+  sfxSource: {fileID: 34986653}
+  somDanoComBloqueio: {fileID: 8300000, guid: 5d14857b0f53bc4408750ed069f9bc75, type: 3}
+  somDanoSemBloqueio: {fileID: 8300000, guid: 9c990e48e9901ca43ac05ff86ec6ee22, type: 3}
+  somBloqueioRecebido: {fileID: 8300000, guid: d307e020edf0dfa45a437f1b1c961f73, type: 3}
+  somDebuffRecebido: {fileID: 8300000, guid: daaf9e62454c4a24f8d6cef070056599, type: 3}
   barraVida: {fileID: 1280486968}
   hpText: {fileID: 1554272006}
   shieldCount: {fileID: 490737230}
@@ -5681,6 +5686,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7fa146b6af4f7254785dbcfe393e0043, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BattleUnitVisual
+  sfxSource: {fileID: 34986653}
+  somDanoComBloqueio: {fileID: 8300000, guid: 5d14857b0f53bc4408750ed069f9bc75, type: 3}
+  somDanoSemBloqueio: {fileID: 8300000, guid: e281411850d5cfc4588f77a655a7695f, type: 3}
+  somBloqueioRecebido: {fileID: 8300000, guid: d307e020edf0dfa45a437f1b1c961f73, type: 3}
+  somDebuffRecebido: {fileID: 8300000, guid: daaf9e62454c4a24f8d6cef070056599, type: 3}
   barraVida: {fileID: 1465277524}
   hpText: {fileID: 2043420922}
   shieldCount: {fileID: 2107608821}
