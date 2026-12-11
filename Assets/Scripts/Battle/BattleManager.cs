@@ -21,6 +21,10 @@ public class BattleManager : MonoBehaviour
         Vitoria,
         Derrota
     }
+    [Header("Efeitos sonoros")]
+    [SerializeField] private AudioSource sfxSource;
+    [SerializeField] private AudioClip somComprarCartas;
+    [SerializeField] private AudioClip somDescartarCartas;
 
     [SerializeField] private List<EnemyData> inimigosP;
     private EnemyData inimigoEscolhido;
@@ -263,6 +267,9 @@ public class BattleManager : MonoBehaviour
             Deckjogador.RemoveAt(0);
             MaoJogador.Add(card);
         }
+        
+        if (sfxSource != null && somComprarCartas != null)
+            sfxSource.PlayOneShot(somComprarCartas);
 
         OnCartasAtualizadas?.Invoke();
     }
@@ -303,6 +310,7 @@ public class BattleManager : MonoBehaviour
 
     public void FimTurnoJogador()
     {
+        
         print("Fim turno jogador!");
 
         if (estadoAtual != BattleState.TurnoJogador)
@@ -312,6 +320,8 @@ public class BattleManager : MonoBehaviour
 
         Descartes.AddRange(MaoJogador);
         MaoJogador.Clear();
+        if (sfxSource != null && somDescartarCartas != null)
+            sfxSource.PlayOneShot(somDescartarCartas);
 
         OnCartasAtualizadas?.Invoke();
 
