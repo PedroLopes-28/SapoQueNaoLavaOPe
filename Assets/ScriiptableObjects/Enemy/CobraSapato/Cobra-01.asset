@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyData
   id: 15
   name: Cobra
-  HP: 10
-  maxHP: 10
+  HP: 38
+  maxHP: 38
   sprite: {fileID: -4747318618373075724, guid: 8e52fb6b096cada44b6004c6357178fe, type: 3}
   animatorController: {fileID: 9100000, guid: 83503b370a4a43449a65053ada0810cf, type: 2}
   actions:
-  - {fileID: 11400000, guid: c1365e4416f7c4c44abb1defe7d2d19e, type: 2}
+  - {fileID: 11400000, guid: 946baa849cf71fb44b443bbb5b8e3675, type: 2}

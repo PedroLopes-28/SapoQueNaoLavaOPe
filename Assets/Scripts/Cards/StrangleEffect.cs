@@ -55,4 +55,10 @@ public class Strangleffect : CardEffect
             this.action = "ENSABOAR";
         }
     }
+    
+    public void Reiniciar()
+    {
+        danoAtual = quantidade;
+        cor = corInicial;
+    }
 }
