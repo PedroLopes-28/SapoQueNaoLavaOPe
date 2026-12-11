@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e107d301f8da81045a6e86fd92d44f56, type: 3}
+  m_Name: Cobra-02
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyData
+  id: 16
+  name: Cobra
+  HP: 10
+  maxHP: 10
+  sprite: {fileID: 0}
+  animatorController: {fileID: 0}
+  actions: []
