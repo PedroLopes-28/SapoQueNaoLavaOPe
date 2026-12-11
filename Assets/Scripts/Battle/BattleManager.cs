@@ -21,6 +21,7 @@ public class BattleManager : MonoBehaviour
         Vitoria,
         Derrota
     }
+    
     [Header("Efeitos sonoros")]
     [SerializeField] private AudioSource sfxSource;
     [SerializeField] private AudioClip somComprarCartas;
@@ -35,6 +36,7 @@ public class BattleManager : MonoBehaviour
     private CardEffect acaoInimigo;
     private int indiceAcaoInimigo = 0;
     private int maxIndiceAcaoInimigo;
+    [SerializeField] private GameObject intencaoContainer;
     [SerializeField] private TMP_Text intencaoText;
 
 
@@ -442,21 +444,21 @@ public class BattleManager : MonoBehaviour
     {
         if (!mostrar)
         {
-            intencaoText.gameObject.SetActive(false);
+            intencaoContainer.SetActive(false);
             return;
         }
 
         CardEffect proximaAcao =
             inimigoEscolhido.actions[indiceAcaoInimigo];
 
-        // Converte a cor do CardEffect para hexadecimal
-        string corHex = ColorUtility.ToHtmlStringRGB(proximaAcao.cor);
+        string corHex =
+            ColorUtility.ToHtmlStringRGB(proximaAcao.cor);
 
         intencaoText.text =
             $"{inimigoEscolhido.name} se prepara para " +
             $"<color=#{corHex}>{proximaAcao.action}</color>";
 
-        intencaoText.gameObject.SetActive(true);
+        intencaoContainer.SetActive(true);
     }
 
     private bool VerFimCombate()
