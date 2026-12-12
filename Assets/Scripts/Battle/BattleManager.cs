@@ -107,6 +107,14 @@ public class BattleManager : MonoBehaviour
             Debug.LogError("O deck está vazio!");
             return;
         }
+        
+        foreach (CardEffect efeito in inimigoEscolhido.actions)
+        {
+            if (efeito is Strangleffect strangle)
+            {
+                strangle.Reiniciar();
+            }
+        }
 
         Embaralhar(Deckjogador);
     }

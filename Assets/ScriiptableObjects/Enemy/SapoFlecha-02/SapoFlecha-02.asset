@@ -15,9 +15,9 @@ MonoBehaviour:
   id: 12
   name: Sapo Flecha
   HP: 40
-  maxHP: 60
-  sprite: {fileID: -7860371596760113443, guid: 6a04061ecb8abe040aa8fbeba671de77, type: 3}
-  animatorController: {fileID: 9100000, guid: 605fd6dafcb9671429fbe95f790322af, type: 2}
+  maxHP: 40
+  sprite: {fileID: 8954254908043385420, guid: 9e214b51d53c4114ba9ad818281eea14, type: 3}
+  animatorController: {fileID: 9100000, guid: d284bda52a19c80488aa046460093f92, type: 2}
   actions:
   - {fileID: 11400000, guid: 3d077da6e079aec439c112bd7b0f3889, type: 2}
   - {fileID: 11400000, guid: 0fd171a5ee818b14eac70651a80f3ea9, type: 2}
