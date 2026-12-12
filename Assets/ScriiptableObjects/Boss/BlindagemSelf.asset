@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3ad118a2ee53898459a487c890ce16af, type: 3}
+  m_Name: BlindagemSelf
+  m_EditorClassIdentifier: Assembly-CSharp::SelfBuff
+  cor: {r: 0, g: 0.06349707, b: 1, a: 0}
+  action: "LAVAR O P\xC9"
+  debuff: {fileID: 11400000, guid: 4bcf7aa6d7916c7458c8e549fefc7667, type: 2}

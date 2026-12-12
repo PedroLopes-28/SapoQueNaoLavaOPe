@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cfd9f10dbd2c8864a915cf8d069a09ae, type: 3}
   m_Name: JogarSabao
   m_EditorClassIdentifier: Assembly-CSharp::DamageEffect
-  cor: {r: 0, g: 0, b: 0, a: 0}
-  action: 
-  quantidade: 0
+  cor: {r: 1, g: 0, b: 0, a: 0}
+  action: "JOGAR SAB\xC3O"
+  quantidade: 5
