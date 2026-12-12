@@ -18,3 +18,4 @@ MonoBehaviour:
     voc\xEA se sente obrigado a fusionar duas cartas suas em uma s\xF3!"
   opcoes:
   - {fileID: 11400000, guid: f69a7296e04a22b47b1782649f250bdd, type: 2}
+  musica: {fileID: 8300000, guid: 6ab7bc38dcca24744bb037651875b268, type: 3}
