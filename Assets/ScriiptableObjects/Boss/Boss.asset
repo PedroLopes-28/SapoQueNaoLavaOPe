@@ -19,4 +19,8 @@ MonoBehaviour:
   sprite: {fileID: 5742144190005862570, guid: cd6f00810492c0d4fad3885fb82e631e, type: 3}
   animatorController: {fileID: 9100000, guid: e21014425bdd54c479661bfd2c6d4d60, type: 2}
   actions:
-  - {fileID: 11400000, guid: 21c16aae54164bb49aa4b79a10edb421, type: 2}
+  - {fileID: 11400000, guid: e85a5979468a6d14c833d88ddac33493, type: 2}
+  - {fileID: 11400000, guid: a4289a7a2f41a6249a7a51eb809f46bc, type: 2}
+  - {fileID: 11400000, guid: d91ee85299b275349a55ba844171d473, type: 2}
+  - {fileID: 11400000, guid: a4289a7a2f41a6249a7a51eb809f46bc, type: 2}
+  - {fileID: 11400000, guid: df6fa89247db9794387137b39a6c8621, type: 2}
