@@ -14,9 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyData
   id: 13
   name: Salamandra
-  HP: 10
-  maxHP: 10
+  HP: 42
+  maxHP: 42
   sprite: {fileID: -7256027534404615660, guid: 2fd4f6f000042a34e8c4d357fb80a89e, type: 3}
   animatorController: {fileID: 9100000, guid: 08732c90e65e2be49948911f617ec8cf, type: 2}
   actions:
-  - {fileID: 11400000, guid: 411eb28f2748b2741bcf5fc4d0b1ac91, type: 2}
+  - {fileID: 11400000, guid: aec22ee4c979e4f428047e9c6bf2395e, type: 2}
+  - {fileID: 11400000, guid: e8904a5251d471142b734eb85c91c8ff, type: 2}
+  - {fileID: 11400000, guid: 47b262c3bbc0f7b43b52fa615ce9f4d6, type: 2}

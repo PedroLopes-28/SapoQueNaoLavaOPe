@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyData
   id: 14
   name: Lagarto
-  HP: 30
-  maxHP: 30
+  HP: 60
+  maxHP: 60
   sprite: {fileID: -6850784231569755012, guid: 7e094c98fa4c379409d945846c5c0c7c, type: 3}
   animatorController: {fileID: 9100000, guid: 1a73205c11a98914c9182bfc48e8c50b, type: 2}
   actions:

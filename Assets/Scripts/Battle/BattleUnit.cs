@@ -42,6 +42,17 @@ public
         OnBloqueioRecebido.Invoke();
     }
     
+    public void CuraVida(int quantidade)
+    {
+        if (quantidade <= 0)
+            return;
+
+        vidaAtual = UnityEngine.Mathf.Min(
+            vidaAtual + quantidade,
+            vidaMaxima
+        );
+    }
+    
     public void AdicionarDebuff(DebuffEffect debuff)
     {
         if (debuff == null)
