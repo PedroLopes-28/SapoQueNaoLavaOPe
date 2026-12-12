@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9356a557801578145a233c27802c86fc, type: 3}
   m_Name: "LavarM\xE3o"
   m_EditorClassIdentifier: Assembly-CSharp::HealEffect
-  cor: {r: 0, g: 0, b: 0, a: 0}
-  action: 
-  quantidadeVida: 0
+  cor: {r: 0, g: 1, b: 0.8792028, a: 0}
+  action: "LAVAR M\xC3O"
+  quantidadeVida: 4

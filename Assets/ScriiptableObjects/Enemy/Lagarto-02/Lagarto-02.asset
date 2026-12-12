@@ -13,10 +13,13 @@ MonoBehaviour:
   m_Name: Lagarto-02
   m_EditorClassIdentifier: Assembly-CSharp::EnemyData
   id: 14
-  name: Lagarto
-  HP: 60
-  maxHP: 60
+  name: Salamandra
+  HP: 50
+  maxHP: 50
   sprite: {fileID: -6850784231569755012, guid: 7e094c98fa4c379409d945846c5c0c7c, type: 3}
   animatorController: {fileID: 9100000, guid: 1a73205c11a98914c9182bfc48e8c50b, type: 2}
   actions:
-  - {fileID: 11400000, guid: 7d33fa60b1940864c9d74a35aaec3a53, type: 2}
+  - {fileID: 11400000, guid: d0c0b8522b4dac045b36b4c107d7aaf2, type: 2}
+  - {fileID: 11400000, guid: 66ad0f65279dd9d4898ae26031948a5d, type: 2}
+  - {fileID: 11400000, guid: da62d6c6934c0f946bb1f11d793cec4a, type: 2}
+  - {fileID: 11400000, guid: 19e57956d1d69e847a9f1db8a6873f73, type: 2}

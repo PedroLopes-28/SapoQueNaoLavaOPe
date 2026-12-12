@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fcbc687c39bdddc4d9012e0b1cb8ce2a, type: 3}
   m_Name: Banho
   m_EditorClassIdentifier: Assembly-CSharp::DamageHealEffect
-  cor: {r: 0, g: 0, b: 0, a: 0}
-  action: 
-  quantidadeDano: 0
-  quantidadeVida: 0
+  cor: {r: 1, g: 0.2698689, b: 0, a: 0}
+  action: JOGAR DESINFETANTE
+  quantidadeDano: 10
+  quantidadeVida: 5

@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6b4453a4175755a4c972c2cfd23e828f, type: 3}
   m_Name: AlcoolGel
   m_EditorClassIdentifier: Assembly-CSharp::DamageShieldEffect
-  cor: {r: 0, g: 0, b: 0, a: 0}
-  action: 
-  quantidadeDano: 0
-  quantidadeEscudo: 0
+  cor: {r: 1, g: 0, b: 0.5151175, a: 0}
+  action: "\xC1LCOOL EM GEL"
+  quantidadeDano: 5
+  quantidadeEscudo: 7
