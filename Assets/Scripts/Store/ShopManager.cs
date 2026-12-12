@@ -3,9 +3,17 @@ using System.Collections.Generic;
 using Core;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class ShopManager : MonoBehaviour
 {
+    [Header("Compra de Cura")]
+    [SerializeField] private Button botaoCura;
+    [SerializeField] private TMP_Text precoCuraText;
+    [SerializeField] private int precoCura = 60;
+    [SerializeField] private int quantidadeCura = 15;
+
+    private bool curaComprada = false;
     [SerializeField] private FusionPanelUI fusionPanel;
     [Header("Cartas disponíveis")]
     [SerializeField] private CardDatabase cartasLoja;
@@ -33,6 +41,14 @@ public class ShopManager : MonoBehaviour
 
         if (warningText != null)
             warningText.gameObject.SetActive(false);
+        
+        curaComprada = false;
+
+        if (botaoCura != null)
+            botaoCura.interactable = true;
+
+        if (precoCuraText != null)
+            precoCuraText.text = $"{precoCura} ouro";
 
         GerarCartasLoja();
     }
@@ -198,5 +214,49 @@ public class ShopManager : MonoBehaviour
     {
         if (fusionPanel != null)
             fusionPanel.OnFusaoConcluida -= AtualizarOuroLoja;
+    }
+    public void ComprarCura()
+    {
+        // Impede comprar mais de uma vez
+        if (curaComprada)
+            return;
+
+        // Verifica se o jogador já está com a vida cheia
+        if (GameManager.Run.HP >= GameManager.Run.MaxHP)
+        {
+            MostrarAviso("Sua vida já está cheia!");
+            return;
+        }
+
+        // Verifica se possui ouro suficiente
+        if (GameManager.Run.gold < precoCura)
+        {
+            MostrarAviso("Ouro insuficiente!");
+            return;
+        }
+
+        // Desconta o ouro
+        GameManager.Run.gold -= precoCura;
+
+        // Recupera a vida sem ultrapassar o máximo
+        GameManager.Run.HP = Mathf.Min(
+            GameManager.Run.HP + quantidadeCura,
+            GameManager.Run.MaxHP
+        );
+
+        // Registra a compra
+        curaComprada = true;
+
+        // Atualiza a interface
+        AtualizarOuro();
+
+        if (botaoCura != null)
+            botaoCura.interactable = false;
+
+        if (precoCuraText != null)
+            precoCuraText.text = "ESGOTADO";
+
+        if (warningText != null)
+            warningText.gameObject.SetActive(false);
     }
 }
