@@ -10,5 +10,6 @@ public class EventData : ScriptableObject
     public string titulo;
     public string história;
     [SerializeField] public List<OptionData> opcoes;
+    public AudioClip musica;
 
 }
