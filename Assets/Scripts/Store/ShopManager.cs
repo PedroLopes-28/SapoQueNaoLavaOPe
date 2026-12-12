@@ -7,6 +7,10 @@ using UnityEngine.UI;
 
 public class ShopManager : MonoBehaviour
 {
+    [Header("Áudio da loja")]
+    [SerializeField] private AudioSource sfxSource;
+    [SerializeField] private AudioClip somCompra;
+    
     [Header("Compra de Cura")]
     [SerializeField] private Button botaoCura;
     [SerializeField] private TMP_Text precoCuraText;
@@ -172,6 +176,7 @@ public class ShopManager : MonoBehaviour
 
         // Atualiza o saldo exibido
         AtualizarOuro();
+        TocarSomCompra();
 
         // Desativa a interação da carta
         visual.Desativar();
@@ -220,6 +225,8 @@ public class ShopManager : MonoBehaviour
         // Impede comprar mais de uma vez
         if (curaComprada)
             return;
+        
+        
 
         // Verifica se o jogador já está com a vida cheia
         if (GameManager.Run.HP >= GameManager.Run.MaxHP)
@@ -237,6 +244,8 @@ public class ShopManager : MonoBehaviour
 
         // Desconta o ouro
         GameManager.Run.gold -= precoCura;
+        TocarSomCompra();
+        
 
         // Recupera a vida sem ultrapassar o máximo
         GameManager.Run.HP = Mathf.Min(
@@ -258,5 +267,11 @@ public class ShopManager : MonoBehaviour
 
         if (warningText != null)
             warningText.gameObject.SetActive(false);
+    }
+    
+    private void TocarSomCompra()
+    {
+        if (sfxSource != null && somCompra != null)
+            sfxSource.PlayOneShot(somCompra);
     }
 }
