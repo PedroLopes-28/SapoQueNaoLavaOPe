@@ -11,6 +11,8 @@ public class EventManager : MonoBehaviour
     private bool eventoFinalizado = false;
     private bool executandoOpcao = false;
     private bool interacaoPendente = false;
+    
+    [SerializeField] private AudioSource musicaSource;
 
     private void Awake()
     {
@@ -32,7 +34,9 @@ public class EventManager : MonoBehaviour
         int indice = Random.Range(0, eventosPossiveis.Count);
 
         eventoEscolhido = eventosPossiveis[indice];
-
+        
+        
+        TocarMusicaEvento();
         eventVisual.ExibirEvento(eventoEscolhido, this);
     }
 
@@ -76,5 +80,20 @@ public class EventManager : MonoBehaviour
             GameManager.Run.HP,
             GameManager.Run.gold
         );
+    }
+    
+    private void TocarMusicaEvento()
+    {
+        if (musicaSource == null)
+            return;
+
+        musicaSource.Stop();
+
+        if (eventoEscolhido.musica == null)
+            return;
+
+        musicaSource.clip = eventoEscolhido.musica;
+        musicaSource.loop = true;
+        musicaSource.Play();
     }
 }

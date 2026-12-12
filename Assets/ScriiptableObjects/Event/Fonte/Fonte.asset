@@ -21,3 +21,4 @@ MonoBehaviour:
   opcoes:
   - {fileID: 11400000, guid: 64468af88217a8d4b97df8f7c1a8a84d, type: 2}
   - {fileID: 11400000, guid: 7acefb1d3c406824ea35b3e3b1065e1f, type: 2}
+  musica: {fileID: 8300000, guid: c4bd25ca926d38b44b6877d0fa968866, type: 3}

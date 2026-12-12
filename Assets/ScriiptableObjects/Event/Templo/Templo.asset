@@ -19,5 +19,6 @@ MonoBehaviour:
     voc\xEA j\xE1 rezou aqui e se sente atraido pelo altar, em cima dele h\xE1 um
     pote com lama sagrada o que voc\xEA vai fazer com ela?"
   opcoes:
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 11400000, guid: 0bcd6f33c8557ed4db85e8096b1083c2, type: 2}
+  - {fileID: 11400000, guid: 5eeba65b0bd2cbf4b8fb00d270e36117, type: 2}
+  musica: {fileID: 8300000, guid: c4bd25ca926d38b44b6877d0fa968866, type: 3}
