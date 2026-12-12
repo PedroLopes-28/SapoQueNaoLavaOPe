@@ -17,4 +17,4 @@ MonoBehaviour:
   duracao: 5
   descricao: "A cada turno ganha prote\xE7\xE3o igual a dura\xE7\xE3o"
   icone: {fileID: 21300000, guid: 8b5fb297360af3142a5a7ee5c998fa21, type: 3}
-  bloqueio: 5
+  bloqueio: 10

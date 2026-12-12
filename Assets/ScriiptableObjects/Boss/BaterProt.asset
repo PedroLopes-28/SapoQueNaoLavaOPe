@@ -12,5 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ebec9cc00bf1f31409ca7c8b6dac69b9, type: 3}
   m_Name: BaterProt
   m_EditorClassIdentifier: Assembly-CSharp::ShieldBash
-  cor: {r: 0, g: 0, b: 0, a: 0}
-  action: 
+  cor: {r: 1, g: 0.12560971, b: 0, a: 0}
+  action: "TE ABRA\xC7AR"

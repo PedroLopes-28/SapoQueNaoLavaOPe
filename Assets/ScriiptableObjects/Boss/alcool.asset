@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: alcool
   m_EditorClassIdentifier: Assembly-CSharp::DamageEffect
   cor: {r: 0.5698112, g: 0, b: 0, a: 0}
-  action: "\xC1LCOOL ISOPROP\xCDLICO"
-  quantidade: 25
+  action: "LAVAR O SEU P\xC9"
+  quantidade: 20
