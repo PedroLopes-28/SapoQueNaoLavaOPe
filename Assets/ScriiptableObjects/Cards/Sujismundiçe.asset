@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6c673e6544424144f99be74d79779753, type: 3}
+  m_Name: "Sujismundi\xE7e"
+  m_EditorClassIdentifier: Assembly-CSharp::CardData
+  id: 5
+  sprite: {fileID: -2816806843020629825, guid: 58480e4ea9f74354dae23d427c54cdb3, type: 3}
+  rarity: 1
+  desc: "D\xE1 15 de escudo e 1 de energia"
+  custo: 0
+  corAnimacao: {r: 1, g: 0.5330667, b: 0, a: 1}
+  effects:
+  - {fileID: 0}
+  - {fileID: 0}

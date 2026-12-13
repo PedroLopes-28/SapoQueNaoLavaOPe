@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: BarroVivo
   m_EditorClassIdentifier: Assembly-CSharp::CardData
   id: 4
-  sprite: {fileID: 21300000, guid: 5860a83acd843a44891432c9ab9dff26, type: 3}
+  sprite: {fileID: -3033462275874536582, guid: ce97c08d43670cf4c90d7ada806127cc, type: 3}
   rarity: 0
   desc: Inflinge 6 de veneno no inimigo
   custo: 1
