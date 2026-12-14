@@ -19,5 +19,5 @@ MonoBehaviour:
   custo: 0
   corAnimacao: {r: 1, g: 0.5330667, b: 0, a: 1}
   effects:
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 11400000, guid: f45fa176cb9313949ba6af6c7546ca1f, type: 2}
+  - {fileID: 11400000, guid: 4ad343ecbaff4014d9a86a55bbda29fd, type: 2}
