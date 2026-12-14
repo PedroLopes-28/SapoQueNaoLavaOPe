@@ -207,17 +207,18 @@ public class ShopManager : MonoBehaviour
     }
     public void AtualizarOuroLoja()
     {
+        Debug.Log($"Atualizando ouro da loja: {GameManager.Run.gold}");
         AtualizarOuro();
     }
     private void OnEnable()
     {
-        if (fusionPanel != null)
+        FusionPanelUI painel = FindFirstObjectByType<FusionPanelUI>();
             fusionPanel.OnFusaoConcluida += AtualizarOuroLoja;
     }
 
     private void OnDisable()
     {
-        if (fusionPanel != null)
+        FusionPanelUI painel = FindFirstObjectByType<FusionPanelUI>();
             fusionPanel.OnFusaoConcluida -= AtualizarOuroLoja;
     }
     public void ComprarCura()
@@ -273,5 +274,14 @@ public class ShopManager : MonoBehaviour
     {
         if (sfxSource != null && somCompra != null)
             sfxSource.PlayOneShot(somCompra);
+    }
+    
+    public void VoltarAoMapa()
+    {
+        GameManager.Gman.FinalizaNo(
+            GameManager.Run.noAtual,
+            GameManager.Run.HP,
+            GameManager.Run.gold
+        );
     }
 }

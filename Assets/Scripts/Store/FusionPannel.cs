@@ -51,6 +51,7 @@ public class FusionPanelUI : MonoBehaviour
     private void Start()
     {
         fusionPanel.SetActive(false);
+        confirmFusionButton.onClick.AddListener(ConfirmarFusao);
     }
 
     
@@ -127,6 +128,12 @@ public class FusionPanelUI : MonoBehaviour
  
     private void SelecionarCarta(ShopCardView visual)
     {
+        
+        Debug.Log(
+            $"SELECIONAR CARTA | Instância: {GetEntityId()} | " +
+            $"Carta: {visual.Carta.name}"
+        );
+        
         if (!indices.TryGetValue(visual, out int indice))
             return;
 
@@ -278,10 +285,18 @@ public class FusionPanelUI : MonoBehaviour
             indiceSacrificio >= 0 &&
             GameManager.Run.gold >= CustoAtual();
     }
-
     
     public void ConfirmarFusao()
     {
+        
+        Debug.Log(
+            $"CONFIRMAR FUSÃO | Instância: {GetEntityId()} | " +
+            $"Base: {indiceBase} | " +
+            $"Sacrifício: {indiceSacrificio} | " +
+            $"Ouro: {GameManager.Run.gold}"
+        );
+        
+        
         if (indiceBase < 0 || indiceSacrificio < 0)
             return;
 
@@ -336,9 +351,8 @@ public class FusionPanelUI : MonoBehaviour
 
         indiceBase = -1;
         indiceSacrificio = -1;
-        FecharPainel();
-
-
+        
+        fusionPanel.SetActive(false);
         OnFusaoConcluida?.Invoke();
     }
 
