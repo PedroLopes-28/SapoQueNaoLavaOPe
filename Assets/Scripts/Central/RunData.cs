@@ -7,8 +7,8 @@ using Unity.VisualScripting;
 [Serializable]
 public class RunData
 {
-    public int HP = 100;
-    public int MaxHP = 100;
+    public int HP = 60;
+    public int MaxHP = 60;
     public int gold = 50;
     public string noAtual="0";
     
