@@ -1,0 +1,39 @@
+Assets/Scenes/Battle.unity
+Assets/Scenes/Loja.unity
+Assets/Scenes/Menu.unity
+Assets/ScriiptableObjects/Boss.meta
+Assets/ScriiptableObjects/Cards/CardDatabase/NormalDeck.asset
+Assets/ScriiptableObjects/Enemy/SapoFlecha-01/BloqueioInimigo10.asset
+Assets/ScriiptableObjects/Enemy/SapoFlecha-01/BloqueioInimigo10.asset.meta
+Assets/ScriiptableObjects/Enemy/SapoFlecha-01/DanoInimigo15.asset
+Assets/ScriiptableObjects/Enemy/SapoFlecha-01/DanoInimigo15.asset.meta
+Assets/ScriiptableObjects/Enemy/SapoFlecha-01/DanoInimigo3 2.asset
+Assets/ScriiptableObjects/Enemy/SapoFlecha-01/DanoInimigo3 2.asset.meta
+Assets/ScriiptableObjects/Enemy/SapoFlecha-01/DanoInimigo4.asset
+Assets/ScriiptableObjects/Enemy/SapoFlecha-01/DanoInimigo4.asset.meta
+Assets/ScriiptableObjects/Enemy/SapoFlecha-01/DanoInimigo5.asset
+Assets/ScriiptableObjects/Enemy/SapoFlecha-01/DanoInimigo5.asset.meta
+Assets/ScriiptableObjects/Enemy/SapoFlecha-01/Inimigo-padrao.asset
+Assets/ScriiptableObjects/Enemy/SapoFlecha-01/Inimigo-padrao.asset.meta
+"Assets/ScriiptableObjects/Event/Dinheiro no ch\303\243o/DinheiroNoChao.asset"
+"Assets/ScriiptableObjects/Event/Dinheiro no ch\303\243o/DinheiroNoChao.asset.meta"
+"Assets/ScriiptableObjects/Event/Dinheiro no ch\303\243o/DinheiroNoChaoOuro.asset"
+"Assets/ScriiptableObjects/Event/Dinheiro no ch\303\243o/DinheiroNoChaoOuro.asset.meta"
+"Assets/ScriiptableObjects/Event/Dinheiro no ch\303\243o/DinheiroNoChaoSair.asset"
+"Assets/ScriiptableObjects/Event/Dinheiro no ch\303\243o/DinheiroNoChaoSair.asset.meta"
+Assets/Scripts/Cards/BlockEffect.cs
+Assets/Scripts/Cards/BlockEffect.cs.meta
+Assets/Scripts/Cards/CardData.cs
+Assets/Scripts/Cards/CardData.cs.meta
+Assets/Scripts/Cards/CardDatabase.cs
+Assets/Scripts/Cards/CardDatabase.cs.meta
+Assets/Scripts/Cards/CardEffect.cs
+Assets/Scripts/Cards/CardEffect.cs.meta
+Assets/Scripts/Cards/DamageEffect.cs
+Assets/Scripts/Cards/DamageEffect.cs.meta
+Assets/Sprites/Battle/Enemy/Sapo-01/EnemyAnimator.controller
+Assets/Sprites/Battle/Enemy/Sapo-01/EnemyAnimator.controller.meta
+Assets/Sprites/Battle/Enemy/Sapo-01/EnemyIdle.anim
+Assets/Sprites/Battle/Enemy/Sapo-01/EnemyIdle.anim.meta
+Assets/Sprites/Battle/Enemy/Sapo-01/inimigo_01_sapo_flecha.png
+Assets/Sprites/Battle/Enemy/Sapo-01/inimigo_01_sapo_flecha.png.meta

@@ -75,20 +75,9 @@ namespace Core
             Run.HP = HpRestante;
             Run.gold = goldNovo;
 
-            bool todasConcluidas = true;
-
-            for (int i = 1; i <= 5; i++)
-            {
-                string id = "no_" + i;
-
-                if (!Run.nosConcluidos.Contains(id))
-                {
-                    todasConcluidas = false;
-                    break;
-                }
-            }
-
-            if (todasConcluidas)
+            // A run termina quando o nó Boss é concluído.
+            // Os demais nós retornam ao mapa para o jogador escolher uma ramificação.
+            if (idNo == "boss")
             {
                 SceneManager.LoadScene("Victory", LoadSceneMode.Single);
             }
