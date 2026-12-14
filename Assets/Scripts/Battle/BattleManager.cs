@@ -63,6 +63,8 @@ public class BattleManager : MonoBehaviour
     public int VelocidadeAtual = 3;
     public int MaxVelocidade = 3;
 
+    private bool bossfight = false;
+
     public IReadOnlyList<CardData> CartasNaMao => MaoJogador;
 
     public event Action OnCartasAtualizadas;
