@@ -23,6 +23,10 @@ public class BattleManager : MonoBehaviour
         Derrota
     }
     
+    
+    
+    
+    
     [Header("Efeitos sonoros")]
     [SerializeField] private AudioSource sfxSource;
     [SerializeField] private AudioClip somComprarCartas;
@@ -492,8 +496,6 @@ public class BattleManager : MonoBehaviour
         // Evita que diferentes verificações exibam a derrota/vitória mais de uma vez.
         if (combateFinalizado)
             return true;
-
-        // Derrota tem prioridade caso os dois personagens cheguem a zero no mesmo efeito.
         if (jogador != null && jogador.vidaAtual <= 0)
         {
             combateFinalizado = true;
@@ -503,19 +505,14 @@ public class BattleManager : MonoBehaviour
 
             Debug.Log("Derrota: a vida do personagem principal chegou a zero.");
 
-            if (bossfight)
-            {
-                if (GameManager.Gman != null)
-                    GameManager.Gman.FinalizaBoss(false, 0);
-                else
-                    SceneManager.LoadScene("Defeat", LoadSceneMode.Single);
-                return true;
-            }
-
             if (defeatUI != null)
+            {
                 defeatUI.MostraDefeat();
+            }
             else
-                SceneManager.LoadScene("Defeat", LoadSceneMode.Single);
+            {
+                Debug.LogError("DefeatUI não configurado no BattleManager!");
+            }
 
             return true;
         }

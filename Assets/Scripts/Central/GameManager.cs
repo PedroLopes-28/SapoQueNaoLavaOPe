@@ -43,6 +43,21 @@ namespace Core
 
             SceneManager.LoadScene("Map", LoadSceneMode.Single);
         }
+        
+        public void NovaRun2()
+        {
+            Run = new RunData();
+
+            deckJogador = new List<CardData>(
+                deckBase.buscaTodas()
+            );
+
+            SceneManager.LoadScene("Menu", LoadSceneMode.Single);
+        }
+        
+        
+        
+        
 
         public void EntraCombate(string idNo)
         {
