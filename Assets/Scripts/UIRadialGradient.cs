@@ -124,11 +124,10 @@ public class UIRadialGradient : MaskableGraphic
         vh.AddVert(vertice);
     }
 
-    protected override void OnValidate()
-    {
-        base.OnValidate();
-
-        if (isActiveAndEnabled)
-            SetVerticesDirty();
-    }
+#if UNITY_EDITOR
+    private void OnValidate()
+            {
+                SetVerticesDirty();
+            }
+        #endif
 }

@@ -2487,13 +2487,14 @@ MonoBehaviour:
   m_text: "Objetivo: Voc\xEA \xE9 um simples sapo cururu, que vivia na beira do rio,
     mas o rei ficou louco e est\xE1 obrigando todo mundo a lavar o p\xE9, mas voc\xEA
     n\xE3o quer! Suje os outros bixos que foram limpos e derrote o reinado de limpeza
-    do rei! \n\nComo jogar: Voc\xEA deve avan\xE7ar pelo reino do rio-acho com WASD
-    para decidir o seu caminho, cada vit\xF3ria r\xE9gia \xE9 um acontecimento, veja
-    os simbolos e escolha sua rota at\xE9 o rei\n\nLutando: Ao come\xE7ar uma batalha,
-    voc\xEA ir\xE1 sacar as suas cartas de combate, cada carta tem um custo de energia
-    descrito nela mesma, a energia disponivel para uso fica visivel no canto superior
-    central da tela, cartas podem ser jogadas ao se clicar nelas. O inimigo n\xE3o
-    te fala como vai agir, ent\xE3o esteja pronto para os piores casos! "
+    do rei! \n\nComo jogar: Voc\xEA deve avan\xE7ar pelo reino do rio-acho com o
+    cllique do mouse para decidir o seu caminho, cada vit\xF3ria r\xE9gia \xE9 um
+    acontecimento, veja os simbolos e escolha sua rota at\xE9 o rei\n\nLutando: Ao
+    come\xE7ar uma batalha, voc\xEA ir\xE1 sacar as suas cartas de combate, cada
+    carta tem um custo de energia descrito nela mesma, a energia disponivel para
+    uso fica visivel no canto superior central da tela, cartas podem ser jogadas
+    ao se clicar nelas. O inimigo te fala como vai agir, mas ele n\xE3o fala exatamente
+    o que vai fazer, se prepare para o pior! "
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 9abf621ddc7403a48ad59c2654a8cf98, type: 2}
   m_sharedMaterial: {fileID: -2946112549394688353, guid: 9abf621ddc7403a48ad59c2654a8cf98, type: 2}

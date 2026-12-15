@@ -23,6 +23,9 @@ MonoBehaviour:
   m_OverrideGlobalSceneList: 1
   m_Scenes:
   - m_enabled: 1
+    m_path: Assets/Scenes/Menu.unity
+    m_guid: 1045bf103d9bc8d49b767c79b26a176d
+  - m_enabled: 1
     m_path: Assets/Scenes/Map.unity
     m_guid: 8c9cfa26abfee488c85f1582747f6a02
   - m_enabled: 1
@@ -32,8 +35,17 @@ MonoBehaviour:
     m_path: Assets/Scenes/Event.unity
     m_guid: 0538b0fec80cb1d4b944a979b0201a73
   - m_enabled: 1
+    m_path: Assets/Scenes/BossFight.unity
+    m_guid: 7ad8bc5aae9ce5545822c15427b9893a
+  - m_enabled: 1
+    m_path: Assets/Scenes/Loja.unity
+    m_guid: f438ff68bd706a74783540612a38fc25
+  - m_enabled: 1
+    m_path: Assets/Scenes/Defeat.unity
+    m_guid: 5385caf09f8744a7acc9a7b09210253a
+  - m_enabled: 1
     m_path: Assets/Scenes/Victory.unity
-    m_guid: 67f33aa997c4760429c75b4689ab37c3
+    m_guid: 0c8ab07b61374329ab7e11056f762be6
   m_HasScriptingDefines: 0
   m_ScriptingDefines: []
   m_PlayerSettingsYaml:
@@ -187,7 +199,9 @@ MonoBehaviour:
     - line: '|   visionOSBundleVersion: 1.0'
     - line: '|   tvOSBundleVersion: 1.0'
     - line: '|   bundleVersion: 1.0'
-    - line: '|   preloadedAssets: []'
+    - line: '|   preloadedAssets:'
+    - line: '|   - {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100,
+        type: 3}'
     - line: '|   metroInputSource: 0'
     - line: '|   wsaTransparentSwapchain: 0'
     - line: '|   xboxOneDisableKinectGpuReservation: 1'
