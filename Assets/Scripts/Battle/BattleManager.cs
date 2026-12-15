@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using Core;
 using TMPro;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class BattleManager : MonoBehaviour
 {
@@ -64,6 +65,7 @@ public class BattleManager : MonoBehaviour
     public int MaxVelocidade = 3;
 
     private bool bossfight = false;
+    private bool combateFinalizado = false;
 
     public IReadOnlyList<CardData> CartasNaMao => MaoJogador;
 
@@ -73,6 +75,10 @@ public class BattleManager : MonoBehaviour
 
     private void Awake()
     {
+        // A cena BossFight é exclusiva do chefe final.
+        bossfight = SceneManager.GetActiveScene().name == "BossFight"
+                    || GameManager.Run.noAtual == "boss";
+
         // Reinicia os dados locais da batalha.
         MaoJogador.Clear();
         Descartes.Clear();
@@ -230,6 +236,8 @@ public class BattleManager : MonoBehaviour
         foreach (CardEffect efeito in carta.effects)
         {
             efeito.execute(this, jogador, inimigo);
+            if (jogador.vidaAtual <= 0 || inimigo.vidaAtual <= 0)
+                break;
         }
 
         // Atualiza os visuais
@@ -248,10 +256,14 @@ public class BattleManager : MonoBehaviour
 
         OnCartasAtualizadas?.Invoke();
 
-        if (!VerFimCombate())
+        if (VerFimCombate())
         {
-            battleUI.atualizaFan();
+            cartaEmExecucao = false;
+            yield break;
         }
+
+        if (battleUI != null)
+            battleUI.atualizaFan();
         
         jogadorView.AtualizarDebuffs();
         inimigoView.AtualizarDebuffs();
@@ -295,7 +307,10 @@ public class BattleManager : MonoBehaviour
 
         VelocidadeAtual = MaxVelocidade;
         
-        AntesTurnoJogador();
+        // Efeitos de início de turno (como veneno) podem zerar a vida.
+        // Nesse caso, não continue comprando cartas nem iniciando o turno.
+        if (AntesTurnoJogador())
+            return;
 
         ComprarCartas(nroCartasMao);
 
@@ -328,7 +343,8 @@ public class BattleManager : MonoBehaviour
         if (estadoAtual != BattleState.TurnoJogador)
             return;
 
-        DepoisTurnoJogador();
+        if (DepoisTurnoJogador())
+            return;
 
         Descartes.AddRange(MaoJogador);
         MaoJogador.Clear();
@@ -473,28 +489,58 @@ public class BattleManager : MonoBehaviour
 
     private bool VerFimCombate()
     {
-        if (inimigo.vidaAtual <= 0)
+        // Evita que diferentes verificações exibam a derrota/vitória mais de uma vez.
+        if (combateFinalizado)
+            return true;
+
+        // Derrota tem prioridade caso os dois personagens cheguem a zero no mesmo efeito.
+        if (jogador != null && jogador.vidaAtual <= 0)
         {
-            if (estadoAtual == BattleState.Vitoria)
+            combateFinalizado = true;
+            jogador.vidaAtual = 0;
+            estadoAtual = BattleState.Derrota;
+            GameManager.Run.HP = 0;
+
+            Debug.Log("Derrota: a vida do personagem principal chegou a zero.");
+
+            if (bossfight)
+            {
+                if (GameManager.Gman != null)
+                    GameManager.Gman.FinalizaBoss(false, 0);
+                else
+                    SceneManager.LoadScene("Defeat", LoadSceneMode.Single);
                 return true;
+            }
 
-            estadoAtual = BattleState.Vitoria;
-
-            GameManager.Run.HP = jogador.vidaAtual;
-
-            print("Vitoria!");
-
-            victoryUI.MostrarVictory();
+            if (defeatUI != null)
+                defeatUI.MostraDefeat();
+            else
+                SceneManager.LoadScene("Defeat", LoadSceneMode.Single);
 
             return true;
         }
-        else if (jogador.vidaAtual <= 0)
+
+        if (inimigo != null && inimigo.vidaAtual <= 0)
         {
-            estadoAtual = BattleState.Derrota;
+            combateFinalizado = true;
+            estadoAtual = BattleState.Vitoria;
+            GameManager.Run.HP = jogador != null ? jogador.vidaAtual : 0;
 
-            print("Derrota!");
+            Debug.Log("Vitoria!");
 
-            defeatUI.MostraDefeat();
+            if (bossfight)
+            {
+                if (GameManager.Gman != null)
+                    GameManager.Gman.FinalizaBoss(true, jogador.vidaAtual);
+                else
+                    SceneManager.LoadScene("Victory", LoadSceneMode.Single);
+                return true;
+            }
+
+            if (victoryUI != null)
+                victoryUI.MostrarVictory();
+            else
+                SceneManager.LoadScene("Victory", LoadSceneMode.Single);
 
             return true;
         }

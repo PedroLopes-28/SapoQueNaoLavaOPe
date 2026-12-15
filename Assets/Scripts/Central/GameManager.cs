@@ -48,7 +48,9 @@ namespace Core
         {
             Run.noAtual = idNo;
 
-            SceneManager.LoadScene("Battle", LoadSceneMode.Single);
+            // O nó boss sempre abre a cena exclusiva do chefe final.
+            string cena = idNo == "boss" ? "BossFight" : "Battle";
+            SceneManager.LoadScene(cena, LoadSceneMode.Single);
         }
 
         public void EntraEvento(string idEvento)
@@ -85,6 +87,18 @@ namespace Core
             {
                 SceneManager.LoadScene("Map", LoadSceneMode.Single);
             }
+        }
+
+        // Finaliza diretamente a luta contra o chefe, sem mostrar as telas
+        // intermediárias de vitória/derrota de uma batalha comum.
+        public void FinalizaBoss(bool venceu, int HpRestante)
+        {
+            Run.HP = Mathf.Max(0, HpRestante);
+
+            if (!Run.nosConcluidos.Contains("boss"))
+                Run.nosConcluidos.Add("boss");
+
+            SceneManager.LoadScene(venceu ? "Victory" : "Defeat", LoadSceneMode.Single);
         }
 
         public void ReceberDano(int dano)

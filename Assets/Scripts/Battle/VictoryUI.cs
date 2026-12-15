@@ -36,7 +36,10 @@ public class VictoryUI : MonoBehaviour
     void Start()
     {
         if (victoryCanvas != null)
+        {
+            AplicarEstiloDaVitoria();
             victoryCanvas.SetActive(false);
+        }
     }
     
 
@@ -48,9 +51,15 @@ public class VictoryUI : MonoBehaviour
         retornandoMapa = false;
         
         goldText.text = $"+{quantidadeOuro} de ouro";
+        if (goldText != null)
+        {
+            goldText.color = Color.white;
+            goldText.outlineWidth = 0.22f;
+            goldText.outlineColor = new Color(0.06f, 0.025f, 0.01f, 1f);
+        }
         
         GerarCartasRecompensa();
-        
+        AplicarEstiloDaVitoria();
         victoryCanvas.SetActive(true);
     }
     
@@ -139,5 +148,55 @@ public class VictoryUI : MonoBehaviour
             Debug.Log($"Recebeu {quantidadeOuro} de ouro");
         }
 
+
+
+    // Aproveita a estrutura visual já existente na cena e reforça a identidade
+    // de aventura/pântano sem interferir nos painéis de cartas e ouro.
+    private void AplicarEstiloDaVitoria()
+    {
+        if (victoryCanvas == null) return;
+
+        TMP_Text titulo = BuscarTexto(victoryCanvas.transform, "VictoryTitle");
+        if (titulo != null)
+        {
+            titulo.text = "VITÓRIA!";
+            titulo.fontSize = Mathf.Max(titulo.fontSize, 42);
+            titulo.fontStyle = FontStyles.Bold;
+            titulo.color = new Color(1f, 0.92f, 0.62f, 1f);
+            titulo.outlineWidth = 0.28f;
+            titulo.outlineColor = new Color(0.10f, 0.045f, 0.018f, 1f);
+        }
+
+        TMP_Text descricao = BuscarTexto(victoryCanvas.transform, "VictoryDesc");
+        if (descricao != null)
+        {
+            descricao.text = "Mais uma batalha superada!\nEscolha sua recompensa e continue a jornada.";
+            descricao.alignment = TextAlignmentOptions.Center;
+            descricao.color = new Color(1f, 0.98f, 0.90f, 1f);
+            descricao.fontStyle = FontStyles.Bold;
+            descricao.fontSize = Mathf.Max(descricao.fontSize, 25);
+            descricao.outlineWidth = 0.28f;
+            descricao.outlineColor = new Color(0.10f, 0.045f, 0.018f, 1f);
+        }
+
+
+    }
+
+    private TMP_Text BuscarTexto(Transform raiz, string nome)
+    {
+        Transform encontrado = BuscarTransform(raiz, nome);
+        return encontrado != null ? encontrado.GetComponent<TMP_Text>() : null;
+    }
+
+    private Transform BuscarTransform(Transform raiz, string nome)
+    {
+        if (raiz.name == nome) return raiz;
+        for (int i = 0; i < raiz.childCount; i++)
+        {
+            Transform encontrado = BuscarTransform(raiz.GetChild(i), nome);
+            if (encontrado != null) return encontrado;
+        }
+        return null;
+    }
 
 }

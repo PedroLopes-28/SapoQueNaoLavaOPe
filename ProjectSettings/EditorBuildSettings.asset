@@ -6,11 +6,17 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/Scenes/Menu.unity
+    guid: 1045bf103d9bc8d49b767c79b26a176d
+  - enabled: 1
     path: Assets/Scenes/Map.unity
     guid: 8c9cfa26abfee488c85f1582747f6a02
   - enabled: 1
     path: Assets/Scenes/Battle.unity
     guid: 5155e7bdae00b3547b8a7926682b6148
+  - enabled: 1
+    path: Assets/Scenes/BossFight.unity
+    guid: 7ad8bc5aae9ce5545822c15427b9893a
   - enabled: 1
     path: Assets/Scenes/Victory.unity
     guid: 67f33aa997c4760429c75b4689ab37c3
